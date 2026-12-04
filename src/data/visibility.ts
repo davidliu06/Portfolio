@@ -2,6 +2,6 @@
 export const visibility = {
   resume: true,
   rocketryExperience: true,
-  pocketRhythm: false,
+  pocketRhythm: true,
   cardAnimation: false,
 };

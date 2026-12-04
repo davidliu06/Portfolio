@@ -34,7 +34,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'C:/Program Files/
       await page.waitForURL(`${base}/#projects`);
       await page.getByRole('heading', { name: 'Selected projects', exact: true }).waitFor();
       assert.equal(await page.locator('#projects .project-overview').count(), 5);
-      assert.equal(await page.locator('#projects a[href="/projects/formula-sae-chassis-jig"]').count(), 2);
+      assert.equal(await page.locator('#projects a[href="/projects/formula-sae-chassis-jig"]').count(), 1);
       await page.goto(`${base}/projects/aerodynamic-nose-cones`);
       await page.getByRole('heading', { level: 1 }).waitFor();
       assert.equal(await page.locator('img').count(), 4);

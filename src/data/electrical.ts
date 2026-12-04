@@ -1,28 +1,58 @@
 import { visibility } from "@/data/visibility";
 
+export type ElectricalProject = {
+  id: string;
+  name: string;
+  shortTitle: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  imageCaption: string;
+  model: string | null;
+  description: string;
+  details: string;
+  status: string;
+  technologies: readonly string[];
+  choices: readonly { title: string; body: string }[];
+  skills: string;
+  testing: string;
+  demoVideoId?: string;
+  gallery?: readonly { image: string; caption: string }[];
+};
+
 const pcbProjects = [
   {
     id: "pocket-rhythm",
-    name: "PocketRhythm Lite Drum Machine",
-    image: "/images/electrical/pocket-rhythm.png",
-    model: "/models/pocket-rhythm.glb",
-    description: "I designed a compact drum-machine hardware platform around an ESP32-S3: eight tactile buttons, four status LEDs, two knobs, a TFT display socket, and an I2S speaker-amplifier interface on a 100 x 100 mm, two-layer PCB.",
-    details: "The 3D view shows the carrier PCB and available component models, not a fully assembled instrument. Hardware-test firmware is included; drum sequencing and first-article testing are the next development steps.",
-    status: "Prototype design / hardware testing pending",
-    technologies: ["KiCad", "ESP32-S3", "I2S Audio", "Embedded C++", "Two-Layer PCB", "Design for Assembly"],
+    name: "PocketRhythm | Standalone Drum Machine & Synthesizer",
+    shortTitle: "PocketRhythm",
+    summary: "A custom ESP32 instrument combining drum sequencing, polyphonic chords, and sustained melody.",
+    image: "/images/electrical/pocket-rhythm-l6.png",
+    imageAlt: "KiCad render of the PocketRhythm L6 two-layer carrier PCB, showing twelve switches, isolation diodes, and module sockets",
+    imageCaption: "L6 carrier PCB / KiCad render from the 30-pin ESP32 design. Plug-in modules and some component models are not shown.",
+    gallery: [{ image: "/images/electrical/pocket-rhythm-l6-assembly.png", caption: "L6 assembly drawing: module sockets, twelve keys, diode isolation, and two analog-control footprints." }],
+    model: null,
+    description: "I developed PocketRhythm as a standalone musical instrument built around a custom two-layer carrier PCB and a classic 30-pin ESP32-WROOM development board. It combines synthesized drums, piano-style chord accompaniment, and sustained guitar-style melody input without a computer.",
+    details: "The 100 x 100 mm carrier connects a 12-button diode-isolated matrix, two analog knobs, a 128 x 160 SPI display, and a MAX98357A I2S amplifier. The current v13 firmware implements sequencing, mixing, tone controls, animated performance views, and saved settings.",
+    status: "Working prototype / characterization ongoing",
+    technologies: ["KiCad", "ESP32-WROOM", "Embedded C++", "FreeRTOS", "I2S", "SPI", "ADC", "Two-Layer PCB"],
     choices: [
-      { title: "Modular processing & audio", body: "An ESP32-S3-DevKitC-1-N8R8 plugs into two 22-position socket rows. A MAX98357 I2S amplifier module provides the speaker interface. Using socketed modules keeps the carrier focused on controls, interconnects, and mechanical integration while making assembly and replacement more accessible." },
-      { title: "Playable control layout", body: "Eight buttons form two columns of four with 25 mm horizontal and 12 mm vertical spacing. Two potentiometers sit above the keys, while four LEDs provide grouped feedback. This arrangement leaves the controls available for step entry, instrument triggers, or shift functions as the sequencer firmware develops." },
-      { title: "Display fit & voltage selection", body: "The ST7735S display socket uses 3.3 V logic, with a jumper selecting its 3.3 V or 5 V supply. A resistor limits the backlight feed. Four oval mounting slots allow roughly +/-1 mm adjustment, but the purchased display's exact pinout and mechanical fit still require confirmation on the physical module." },
-      { title: "Two-layer routing & assembly", body: "The 100 x 100 mm carrier uses two copper layers, a bottom ground pour, traces at least 0.3 mm wide, and wider power routing. Its 33 through-hole components are intended for hand assembly. Connector orientation, module clearance, mounting holes, and separate plated/non-plated drill outputs connect electrical layout to fabrication and practical assembly." },
-      { title: "Bring-up before sequencing", body: "The included firmware exercises buttons, knobs, LEDs, the display, and a quiet audio test tone. It starts with audio muted. Separating hardware bring-up from the future sequencer helps isolate pin-mapping, assembly, display, and audio-interface problems before adding musical behavior." }
+      { title: "A carrier designed for assembly and revision", body: "The two-layer, 100 x 100 mm PCB integrates a purchased 30-pin ESP32 board, display, and amplifier through sockets. I coordinated schematic capture, GPIO allocation, supply selection, decoupling, and mechanical interfaces around hand assembly and replaceable modules. The custom design is the carrier and its integration, not the ESP32 radio module or amplifier IC." },
+      { title: "Twelve keys without false matrix paths", body: "Eight musical keys and four navigation buttons share a 3 x 4 matrix. Twelve isolation diodes and external column pull-ups support simultaneous presses while limiting GPIO use. Firmware scans open-drain rows and accepts a state change after 20 ms of stability. Two ADC1 potentiometer inputs use smoothing and pickup behavior to avoid abrupt parameter jumps." },
+      { title: "Separate audio from the interface", body: "A dedicated FreeRTOS task on core 0 owns synthesis and writes 32 kHz PCM audio through I2S. Musical commands arrive through a queue; control and display code read protected state snapshots. This separates audio generation from button handling, display animation, and storage coordination. A 128-frame block represents 4 ms of audio, not a measured end-to-end response time." },
+      { title: "Rhythm, harmony, and held notes", body: "Eight synthesized drum voices use tonal and noise components with envelopes. Drum tracks have independent lengths from 1 to 32 steps, with eight groove presets and a 40-240 BPM tempo range. Three- and four-note chords use a bounded inversion search to reduce movement between successive chords. Independently gated melody voices sustain while held and decay on release." },
+      { title: "Mixing and persistent state", body: "Independent instrument levels and tone controls feed a master mix, with bit-depth and sample-hold effects plus a peak-envelope limiter. Versioned, checksum-checked records store song and mixer settings in ESP32 preferences, including migration from the earlier record layout. Compile-time checks cover musical mappings, note envelopes, mixer bounds, and saved-record sizes." },
+      { title: "Debugging sound as a complete system", body: "Development connected software synthesis, display orientation, control behavior, amplifier output, and the physical speaker. Low-note balance, overlapping voices, clipping, and speaker limitations require different checks even when they sound similar. The interface uses fan-themed visual material; my engineering work is the circuitry, firmware, and interaction design." }
     ],
-    skills: "Applied schematic capture, GPIO allocation, module pinout verification, I2S integration, through-hole footprint design, two-layer routing, mechanical packaging, and fabrication preparation. The project connects control ergonomics and assembly constraints with embedded hardware-test firmware and a staged bring-up plan.",
-    testing: "Saved validation reports record zero reported DRC/ERC violations, zero unconnected items, and no connectivity mismatches across 136 physical pad instances. The hardware-test firmware was compiled for ESP32-S3. These are design-time checks, not proof of working hardware: first power-up, display fit, audio performance, and physical control testing remain pending."
+    skills: "Applied schematic capture, two-layer PCB layout, GPIO planning, diode-matrix input design, ADC control conditioning, I2S audio, SPI display integration, FreeRTOS task coordination, synthesis, versioned storage, and prototype debugging. Learned to keep PCB and firmware revisions paired, separate timing calculations from measurements, and distinguish digital-audio behavior from amplifier, supply, and speaker limitations.",
+    testing: "Working controls, display output, and audible playback were reported during prototype development. The v13 build record passes compilation and embedded compile-time checks. The November 12 L6 file audit records zero configured ERC/DRC violations, zero unconnected items, 154 matched pad instances, and 4,096 combinations in an ideal matrix model. These are distinct forms of evidence, not 4,096 physical button tests. Measured input-to-audio latency, timing jitter, output power, distortion, and extended-run reliability remain to be characterized."
   },
   {
     id: "pcb-business-card",
     name: "NFC PCB Business Card",
+    shortTitle: "NFC PCB Business Card",
+    summary: "A passive NFC contact card with a printed hexagonal antenna and custom copper artwork.",
+    imageAlt: "Front of David Liu's NFC PCB business card with wave artwork and contact details",
+    imageCaption: "NFC PCB business card / Front",
     image: "/images/electrical/business-card.png",
     model: "/models/business-card.glb",
     description: "I designed and tested a functional PCB business card that combines NFC circuitry with a personalized copper-and-silkscreen design. It is both a contact-sharing device and a compact example of my electrical engineering work.",
@@ -39,12 +69,16 @@ const pcbProjects = [
     skills: "Applied NFC circuit design, first-order resonance calculations, PCB antenna layout, fine-pitch placement, and fabrication-aware artwork. Strengthened the connection between electromagnetic behavior, manufacturability, visual communication, and hands-on circuit debugging.",
     testing: "I tested the circuit during development using hands-on functional checks. Specific read-distance, RF tuning, and compatibility measurements are not published here."
   }
-] as const;
+] as const satisfies readonly ElectricalProject[];
 
 const mPulse = {
   id: "m-pulse",
   demoVideoId: "55zEvNPtlSM",
   name: "M-Pulse | Bluetooth Audio-Reactive Speaker",
+  shortTitle: "M-Pulse Speaker",
+  summary: "Bluetooth audio and a responsive, 16-band LED spectrum visualizer on one ESP32.",
+  imageAlt: "M-Pulse speaker enclosure CAD assembly with mesh surfaces and internal components",
+  imageCaption: "M-Pulse speaker enclosure / CAD assembly",
   image: "/images/electrical/m-pulse.png",
   model: null,
   description: "I designed and developed an ESP32-based Bluetooth speaker with a real-time, music-reactive LED spectrum visualizer, inspired by the M-Pulse aesthetic from Valorant. Audio streams wirelessly from a smartphone to a MAX98357A I2S Class-D amplifier while the digital audio stream drives an 8 x 32 RGB LED matrix.",
@@ -60,7 +94,7 @@ const mPulse = {
   ],
   skills: "Applied Bluetooth audio integration, embedded C++, I2S digital audio interfacing, FFT-based signal processing, adaptive visualization algorithms, rotary-encoder inputs, logic-level shifting, circuit prototyping, and supply decoupling. The project strengthened my experience debugging interactions between audio quality, LED behavior, and shared power distribution.",
   testing: "Integrated wireless audio streaming, speaker playback, and concurrent real-time LED visualization. Investigated amplifier distortion and power-on reliability under a shared external USB-C supply. These investigations are part of the development work; quantitative audio-quality measurements and a confirmed resolution of the power issues are not reported here."
-} as const;
+} as const satisfies ElectricalProject;
 
 export const electricalProjects = [
   pcbProjects[1],
