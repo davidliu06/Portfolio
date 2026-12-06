@@ -33,26 +33,24 @@ details[open] > summary { color: hsl(var(--primary)); }
 .contact-field { background: #fff; color: hsl(var(--foreground)); border-color: hsl(var(--border)); border-radius: 4px; }
 .contact-field::placeholder { color: #68716e; }
 main > section:not(.portfolio-intro):not(.pcb-story-track):not(.pcb-inspection) { border-top: 1px solid hsl(var(--border)); }
-.portfolio-intro { padding: 112px 0 0; }
-.intro-kicker { display: flex; justify-content: space-between; gap: 16px; color: #59625e; font-size: 12px; }
-.portfolio-intro h1 { font-size: 112px; line-height: 1.1; font-weight: 600; margin: 30px 0; }
-.intro-content { display: grid; grid-template-columns: 1fr 220px; gap: 80px; border-top: 1px solid #d8dedb; padding: 32px 0 42px; }
-.intro-role { font-size: 28px; font-weight: 500; }
-.intro-description { max-width: 620px; font-size: 22px; line-height: 1.65; margin-top: 16px; color: #46524c; }
-.intro-links { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
+.portfolio-intro { padding: 100px 0 28px; }
+.intro-kicker { color: #59625e; font-size: 12px; line-height: 1.5; }
+.portfolio-intro h1 { font-size: 48px; line-height: 1.1; font-weight: 600; margin: 12px 0; }
+.intro-content { display: grid; grid-template-columns: 1fr 112px; align-items: center; gap: 32px; }
+.intro-description { max-width: 650px; font-size: 18px; line-height: 1.5; color: #46524c; }
+.intro-links { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
 .intro-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
 .intro-links a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .intro-primary { background: #18583e; color: white; padding: 0 18px; border-radius: 4px; }
 .intro-index { display: flex; gap: 36px; padding: 20px 0; color: #59625e; font-size: 12px; }
 @media(max-width: 640px) {
-  .portfolio-intro { padding-top: 94px; }
-  .portfolio-intro h1 { font-size: 60px; margin: 24px 0; }
-  .intro-kicker { font-size: 10px; flex-wrap: wrap; }
-  .intro-content { grid-template-columns: 1fr; gap: 28px; padding: 24px 0; }
-  .intro-content figure { width: 140px; }
-  .intro-role { font-size: 23px; }
-  .intro-description { font-size: 18px; }
-  .intro-links { gap: 16px; }
+  .portfolio-intro { padding-top: 88px; padding-bottom: 20px; }
+  .portfolio-intro h1 { font-size: 36px; }
+  .intro-content { position: relative; grid-template-columns: 1fr; gap: 0; }
+  .intro-content figure { position: absolute; top: 0; right: 0; width: 56px; }
+  .intro-kicker { max-width: calc(100% - 72px); }
+  .intro-description { font-size: 16px; }
+  .intro-links { column-gap: 18px; row-gap: 0; }
   .intro-index { gap: 18px; flex-wrap: wrap; }
 }
 @media(prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }

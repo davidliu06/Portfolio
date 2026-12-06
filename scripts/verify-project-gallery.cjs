@@ -25,30 +25,56 @@ async function checkGrid(page, selector, expected, columns) {
 (async () => {
   fs.mkdirSync('.artifacts/gallery', { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
-  const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3029';
+  const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3030';
   try {
     for (const width of [1440, 768, 390]) {
-      const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
+      const page = await browser.newPage({ viewport: { width, height: width === 1440 ? 900 : 844 }, reducedMotion: 'reduce' });
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       assert.equal((await page.goto(base)).status(), 200);
+      await page.locator('#projects img').first().evaluate(image => image.decode());
+      await page.screenshot({ path: `.artifacts/gallery/home-${width}.png` });
+      const top = await page.locator('#projects .project-tile').first().boundingBox();
+      assert(top.y + 150 < page.viewportSize().height, 'Project imagery is visible in the first viewport');
+      const sectionOrder = await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id));
+      assert.deepEqual(sectionOrder.slice(0, 3), ['top', 'projects', 'experience']);
+      assert.equal(await page.locator('#research, #experience canvas, #experience video').count(), 0);
       const cols = width >= 1024 ? 3 : width >= 640 ? 2 : 1;
-      await checkGrid(page, '#projects', 5, cols);
-      await checkGrid(page, '#electrical', 3, cols);
-      assert.equal(await page.locator('#electrical iframe, #electrical canvas').count(), 0);
+      await checkGrid(page, '#projects', 8, cols);
+      assert.equal(await page.locator('#projects iframe, #projects canvas').count(), 0);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await page.locator('#projects').screenshot({ path: `.artifacts/gallery/projects-${width}.png` });
-      await page.locator('#electrical').screenshot({ path: `.artifacts/gallery/electrical-${width}.png` });
+      for (const [label, count] of [['Mechanical', 4], ['Electrical', 4], ['Robotics', 1], ['Aerospace', 2], ['All', 8]]) {
+        const filter = page.getByRole('button', { name: label, exact: true });
+        await filter.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForFunction(expected => document.querySelectorAll('#projects .project-tile').length === expected, count);
+        assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator('#projects').getByRole('status').innerText(), `${count} projects`);
+      }
+      const details = page.locator('#experience details').first();
+      await details.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      assert(await details.evaluate(element => element.open));
+      await page.keyboard.press('Enter');
+      assert(!(await details.evaluate(element => element.open)));
+      if (width < 1024) {
+        await page.getByRole('button', { name: 'Open menu', exact: true }).click();
+        assert.equal(await page.locator('#mobile-navigation a').first().innerText(), 'Projects');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.getByRole('button', { name: 'Open menu', exact: true }).getAttribute('aria-expanded'), 'false');
+      }
 
       const engineering = await page.locator('#projects .project-tile').evaluateAll(items => items.map(item => item.getAttribute('href')));
-      const electrical = await page.locator('#electrical .project-tile').evaluateAll(items => items.map(item => item.getAttribute('href')));
-      for (const href of [...engineering, ...electrical]) {
+      for (const href of engineering) {
         const response = await page.goto(`${base}${href}`);
         assert.equal(response.status(), 200, href);
         assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, href);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), href);
       }
       await page.goto(`${base}/electrical/pocket-rhythm`);
+      assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Chiikawa Drum/Band Kit');
+      assert.equal(await page.locator('iframe').getAttribute('src'), 'https://www.youtube-nocookie.com/embed/AWa8mhPWLdY');
+      assert.equal(await page.getByRole('link', { name: 'Watch on YouTube', exact: true }).getAttribute('href'), 'https://www.youtube.com/shorts/AWa8mhPWLdY');
       await page.locator('main img').first().evaluate(image => image.decode());
       assert.match(await page.locator('main').innerText(), /FreeRTOS/);
       assert.match(await page.locator('main').innerText(), /30-pin ESP32-WROOM/);
@@ -58,7 +84,7 @@ async function checkGrid(page, selector, expected, columns) {
       await page.getByRole('link', { name: 'Back to electrical projects', exact: true }).click();
       await page.waitForURL(`${base}/electrical`);
       await checkGrid(page, '#electrical', 3, cols);
-      await page.getByRole('link', { name: 'View PocketRhythm', exact: true }).focus();
+      await page.getByRole('link', { name: 'View Chiikawa Drum/Band Kit', exact: true }).focus();
       await page.keyboard.press('Enter');
       await page.waitForURL(`${base}/electrical/pocket-rhythm`);
       await page.goto(`${base}/electrical/m-pulse`);
@@ -66,7 +92,7 @@ async function checkGrid(page, selector, expected, columns) {
       assert.equal((await page.goto(`${base}/electrical/not-a-project`)).status(), 404);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(`PASS ${width}: aligned galleries, images, all eight project routes, keyboard navigation, demo, and 404`);
+      console.log(`PASS ${width}: projects above fold, all filters, aligned galleries, images, eight routes, keyboard navigation, both demos, and 404`);
     }
   } finally {
     await browser.close();

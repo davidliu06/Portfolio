@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'C:/Program Files/
     headless: true,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
-  const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3028';
+  const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3030';
   try {
     for (const width of [1440, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
@@ -32,8 +32,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'C:/Program Files/
       assert.equal(await fullImage.getAttribute('href'), '/images/fsae-chassis-jig.png');
       await page.getByRole('button', { name: 'Back to projects', exact: true }).first().click();
       await page.waitForURL(`${base}/#projects`);
-      await page.getByRole('heading', { name: 'Selected projects', exact: true }).waitFor();
-      assert.equal(await page.locator('#projects .project-overview').count(), 5);
+      await page.getByRole('heading', { name: 'Selected work', exact: true }).waitFor();
+      assert.equal(await page.locator('#projects .project-overview').count(), 8);
       assert.equal(await page.locator('#projects a[href="/projects/formula-sae-chassis-jig"]').count(), 1);
       await page.goto(`${base}/projects/aerodynamic-nose-cones`);
       await page.getByRole('heading', { level: 1 }).waitFor();

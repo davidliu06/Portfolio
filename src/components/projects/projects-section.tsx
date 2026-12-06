@@ -1,21 +1,16 @@
-import { projects } from "@/data/projects";
-import { ProjectTile } from "@/components/projects/project-tile";
+import Link from "next/link";
+import { projectDisciplines, projectIndex } from "@/data/project-index";
+import { ProjectGallery } from "@/components/projects/project-gallery";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="py-14">
+    <section id="projects" aria-labelledby="projects-heading" className="pb-16 pt-7">
       <div className="section-shell">
-        <div className="mb-7 flex items-baseline justify-between gap-4">
-          <h2 id="projects-heading" className="text-3xl font-semibold">Selected projects</h2>
-          <span className="shrink-0 text-sm text-muted-foreground">{projects.length} projects</span>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="projects-heading" className="text-2xl font-semibold">Selected work</h2>
+          <Link href="/electrical" className="text-sm text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">Electrical portfolio</Link>
         </div>
-        <div className="project-grid grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map(project => (
-            <article key={project.slug} className="project-overview min-w-0">
-              <ProjectTile href={`/projects/${project.slug}`} title={project.shortTitle} summary={project.summary} image={project.image} imageAlt={project.imageAlt} metadata={project.dates || project.category} technologies={project.technologies} />
-            </article>
-          ))}
-        </div>
+        <ProjectGallery projects={projectIndex} disciplines={projectDisciplines} />
       </div>
     </section>
   );

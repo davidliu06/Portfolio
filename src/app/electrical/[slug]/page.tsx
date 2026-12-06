@@ -39,6 +39,7 @@ export default async function ElectricalProjectPage({ params }: PageProps) {
         <p className="text-sm font-medium text-primary">{project.status}</p>
         <h1 className="mt-3 max-w-4xl text-3xl font-semibold leading-tight sm:text-4xl">{project.name}</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">{project.description}</p>
+        {project.demoVideoId && <a href="#demo-heading" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">Watch demonstration</a>}
         <figure className="mt-8">
           <a href={project.image} target="_blank" rel="noreferrer" aria-label={`Open full-size image of ${project.shortTitle}`} className="relative block aspect-[4/3] max-h-[620px] overflow-hidden rounded-lg border border-border bg-muted sm:aspect-[16/9]">
             <Image src={project.image} alt={project.imageAlt} fill priority sizes="(min-width: 1200px) 1120px, 100vw" className="object-contain p-4" />

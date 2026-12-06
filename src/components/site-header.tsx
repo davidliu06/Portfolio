@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 import { visibility } from "@/data/visibility";
 
 const NAV_LINKS = ([
-  ["About", "#about"],
-  ["Experience", "#experience"],
   ["Projects", "#projects"],
+  ["Experience", "#experience"],
+  ["About", "#about"],
   ["Electrical", "/electrical"],
   ["Resume", "#resume"],
   ["Contact", "#contact"],

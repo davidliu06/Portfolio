@@ -1,9 +1,7 @@
 import { AboutSection } from "@/components/about-section";
-import { ElectricalSection } from "@/components/electrical-section";
 import { ContactSection } from "@/components/contact-section";
 import { HeroSection } from "@/components/hero/hero-section";
 import { ProjectsSection } from "@/components/projects/projects-section";
-import { ResearchSection } from "@/components/research-section";
 import { ResumeSection } from "@/components/resume-section";
 import { SiteHeader } from "@/components/site-header";
 import { SkillsSection } from "@/components/skills-section";
@@ -17,12 +15,10 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="relative z-10">
         <HeroSection />
+        <ProjectsSection />
+        <ExperienceSection />
         <AboutSection />
         <SkillsSection />
-        <ResearchSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <ElectricalSection />
         {visibility.resume && <ResumeSection />}
         <ContactSection />
       </main>
