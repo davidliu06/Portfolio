@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: portfolioTitle,
   description:
     "David Liu studies engineering at Harvey Mudd College. Explore his Formula SAE chassis jig, custom PCBs, embedded firmware and underwater robotics projects.",
-  metadataBase: new URL("https://david-liu-portfolio.vercel.app"),
+  metadataBase: new URL("https://david-s-portfolio-eta.vercel.app"),
   openGraph: {
     title: portfolioTitle,
     description: profile.headline,
@@ -36,7 +36,7 @@ const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "David Liu",
-  url: "https://david-liu-portfolio.vercel.app",
+  url: "https://david-s-portfolio-eta.vercel.app",
   jobTitle: "Engineering Student",
   affiliation: {
     "@type": "CollegeOrUniversity",

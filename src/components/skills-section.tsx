@@ -4,23 +4,23 @@ import { Bot, CircuitBoard, Code2, Cog, DraftingCompass, Rocket } from "lucide-r
 import { Badge } from "@/components/ui/badge";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { RevealGroup, RevealItem, RevealSection } from "@/components/ui/reveal";
-import { skills } from "@/data/skills";
+import type { SkillGroup } from "@/types/portfolio";
 
 const icons = { Cog, DraftingCompass, Bot, Code2, CircuitBoard, Rocket };
 
-export function SkillsSection() {
+export function SkillsSection({ groups }: { groups: SkillGroup[] }) {
   return (
     <section id="skills" className="py-20">
       <div className="section-shell">
         <RevealSection preset="fade-scale">
           <SectionHeading
-            eyebrow="02 — Building"
+            eyebrow="Engineering"
             title="Technical skills"
             description="Tools and methods I use across design, analysis, and fabrication."
           />
         </RevealSection>
         <RevealGroup className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-          {skills.map((group) => {
+          {groups.map((group) => {
             const Icon = icons[group.icon as keyof typeof icons];
             return (
               <RevealItem key={group.category} preset="cinematic">

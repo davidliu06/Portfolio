@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { visibility } from "@/data/visibility";
 
@@ -11,12 +12,49 @@ const NAV_LINKS = ([
   ["Projects", "#projects"],
   ["Experience", "#experience"],
   ["About", "#about"],
-  ["Electrical", "/electrical"],
+  ["Skills", "#skills"],
   ["Resume", "#resume"],
   ["Contact", "#contact"],
 ] as const).filter(([label]) => label !== "Resume" || visibility.resume);
 
 const SECTION_IDS = NAV_LINKS.filter(([, href]) => href.startsWith("#")).map(([, href]) => href.slice(1));
+
+const PORTFOLIOS = [
+  ["/", "General portfolio"],
+  ["/mechanical", "Mechanical Engineering"],
+  ["/electrical", "Electrical Engineering"],
+  ["/robotics", "Robotics Engineering"]
+] as const;
+
+function PortfolioSwitcher() {
+  const path = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+  function close() {
+    if (menu.current) menu.current.open = false;
+  }
+  return (
+    <details ref={menu} className="group relative" onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) close();
+    }} onKeyDown={event => {
+      if (event.key === "Escape") {
+        close();
+        menu.current?.querySelector("summary")?.focus();
+      }
+    }}>
+      <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-primary [&::-webkit-details-marker]:hidden">
+        Portfolios <ChevronDown size={16} aria-hidden className="group-open:rotate-180" />
+      </summary>
+      <div className="absolute -left-10 top-full w-60 rounded-lg border bg-background p-1 shadow-lg sm:left-0">
+        {PORTFOLIOS.map(([href, label]) => (
+          <Link key={href} href={href} onClick={close} aria-current={path === href ? "page" : undefined}
+            className="block rounded px-3 py-3 text-sm hover:bg-muted aria-[current=page]:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-primary">
+            {label}
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 function useActiveSection() {
   const [active, setActive] = useState<string | null>(null);
@@ -69,7 +107,7 @@ export function SiteHeader() {
       <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         <nav className="section-shell flex h-16 items-center justify-between gap-4">
           {/* Logo */}
-          <Link className="group flex items-center gap-3" href="#top" aria-label="David Liu home">
+          <Link className="group flex items-center gap-3" href="/" aria-label="David Liu home">
             <span className="grid h-10 w-10 place-items-center font-semibold">
               <span className="relative text-primary">
                 DL
@@ -77,6 +115,7 @@ export function SiteHeader() {
             </span>
             <span className="hidden text-sm font-semibold sm:block">David Liu</span>
           </Link>
+          <div className="mr-auto border-l pl-4"><PortfolioSwitcher /></div>
 
           {/* Desktop nav */}
           <div className="hidden items-center gap-1 lg:flex">

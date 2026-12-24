@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { portfolioOrigin } from "@/lib/portfolio-origin";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowLeft, Calendar, CheckCircle2, FileText, Github, Globe } from "lucide-react";
@@ -42,7 +43,8 @@ export function ProjectDetailContent({ project }: { project: Project }) {
   const textAccent = ACCENT_TEXT[project.accent];
 
   function goBack() {
-    router.push("/#projects");
+    const from = portfolioOrigin(new URLSearchParams(window.location.search).get("from"));
+    router.push(`/${from ?? ""}#projects`);
   }
 
   useEffect(() => {

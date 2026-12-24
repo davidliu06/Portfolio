@@ -49,7 +49,7 @@ async function checkGrid(page, selector, expected, columns) {
         await page.keyboard.press('Enter');
         await page.waitForFunction(expected => document.querySelectorAll('#projects .project-tile').length === expected, count);
         assert.equal(await filter.getAttribute('aria-pressed'), 'true');
-        assert.equal(await page.locator('#projects').getByRole('status').innerText(), `${count} projects`);
+        assert.equal(await page.locator('#projects').getByRole('status').innerText(), `${count} ${count === 1 ? 'project' : 'projects'}`);
       }
       const details = page.locator('#experience details').first();
       await details.locator('summary').focus();
@@ -83,10 +83,10 @@ async function checkGrid(page, selector, expected, columns) {
       await page.screenshot({ path: `.artifacts/gallery/pocket-rhythm-${width}.png`, fullPage: true });
       await page.getByRole('link', { name: 'Back to electrical projects', exact: true }).click();
       await page.waitForURL(`${base}/electrical`);
-      await checkGrid(page, '#electrical', 3, cols);
+      await checkGrid(page, '#projects', 8, cols);
       await page.getByRole('link', { name: 'View Chiikawa Drum/Band Kit', exact: true }).focus();
       await page.keyboard.press('Enter');
-      await page.waitForURL(`${base}/electrical/pocket-rhythm`);
+      await page.waitForURL(`${base}/electrical/pocket-rhythm?from=electrical`);
       await page.goto(`${base}/electrical/m-pulse`);
       assert.equal(await page.locator('iframe').getAttribute('src'), 'https://www.youtube-nocookie.com/embed/55zEvNPtlSM');
       assert.equal((await page.goto(`${base}/electrical/not-a-project`)).status(), 404);

@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { electricalProjects, type ElectricalProject } from "@/data/electrical";
+import { ElectricalProjectLink } from "@/components/projects/electrical-project-link";
+import { PcbScrollStory } from "@/components/pcb-scroll-story";
+import { visibility } from "@/data/visibility";
+import "@/styles/pcb-story.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -31,10 +35,11 @@ export default async function ElectricalProjectPage({ params }: PageProps) {
       <a href="#project-content" className="skip-link">Skip to project</a>
       <header className="border-b border-border">
         <nav aria-label="Project navigation" className="section-shell flex min-h-16 flex-wrap items-center justify-between gap-4 py-3 text-sm font-medium">
-          <Link href="/electrical" className="py-2 text-primary">Back to electrical projects</Link>
+          <ElectricalProjectLink />
           <Link href="/#projects" className="py-2">All projects</Link>
         </nav>
       </header>
+      {project.id === "pcb-business-card" && visibility.cardAnimation && <PcbScrollStory />}
       <main id="project-content" tabIndex={-1} className="section-shell py-10 sm:py-14">
         <p className="text-sm font-medium text-primary">{project.status}</p>
         <h1 className="mt-3 max-w-4xl text-3xl font-semibold leading-tight sm:text-4xl">{project.name}</h1>
@@ -69,7 +74,7 @@ export default async function ElectricalProjectPage({ params }: PageProps) {
           <div><h2 className="text-xl font-semibold">Validation &amp; current status</h2><p className="mt-4 text-base leading-7 text-muted-foreground">{project.testing}</p></div>
         </section>
         <nav aria-label="More electrical projects" className="flex flex-wrap gap-5 border-t border-border pt-8 text-primary">
-          {electricalProjects.filter(item => item.id !== project.id).map(item => <Link key={item.id} href={`/electrical/${item.id}`} className="py-2 underline underline-offset-4">{item.shortTitle}</Link>)}
+          {electricalProjects.filter(item => item.id !== project.id).map(item => <ElectricalProjectLink key={item.id} href={`/electrical/${item.id}`}>{item.shortTitle}</ElectricalProjectLink>)}
         </nav>
       </main>
     </>

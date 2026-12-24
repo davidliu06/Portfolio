@@ -1,34 +1,5 @@
-import { AboutSection } from "@/components/about-section";
-import { ContactSection } from "@/components/contact-section";
-import { HeroSection } from "@/components/hero/hero-section";
-import { ProjectsSection } from "@/components/projects/projects-section";
-import { ResumeSection } from "@/components/resume-section";
-import { SiteHeader } from "@/components/site-header";
-import { SkillsSection } from "@/components/skills-section";
-import { ExperienceSection } from "@/components/timeline/experience-section";
-import { visibility } from "@/data/visibility";
-import { profile } from "@/data/profile";
+import { PortfolioPage } from "@/components/portfolio-page";
 
 export default function Home() {
-  return (
-    <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <SiteHeader />
-      <main id="main-content" tabIndex={-1} className="relative z-10">
-        <HeroSection />
-        <ProjectsSection />
-        <ExperienceSection />
-        <AboutSection />
-        <SkillsSection />
-        {visibility.resume && <ResumeSection />}
-        <ContactSection />
-      </main>
-      <footer className="relative z-10 border-t py-8">
-        <div className="section-shell flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
-          <p>{profile.name} / {profile.focus}</p>
-          <a href="mailto:davidliu@g.hmc.edu">davidliu@g.hmc.edu</a>
-        </div>
-      </footer>
-    </>
-  );
+  return <PortfolioPage focus="general" />;
 }

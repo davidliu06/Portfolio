@@ -1,20 +1,25 @@
 import type { Experience } from "@/types/portfolio";
 import { visibility } from "@/data/visibility";
 
+const actuatorControl = "Programmed a Raspberry Pi in Python to reverse a linear actuator when motor current indicated an obstruction. The actuator moved a key-fob-controlled cover over an HDMI panel.";
+const pcbRouting = "Redesigned the underwater vehicle's PCB layout to improve signal routing and reduce electrical noise.";
+
 const allExperience: Experience[] = [
   {
     organization: "MRP Solutions",
     role: "Electro-Mechanical Engineering Intern",
-    dates: "June 2026 - Present",
+    dates: "May 2026 - August 2026",
     location: "Plattsburgh, NY",
     type: "Internship",
     bullets: [
       "Designed 10+ mechanical assemblies, machine guards, and access-control systems in SolidWorks for automated manufacturing equipment.",
+      actuatorControl,
       "Engineered retrofit locking systems and custom sheet-metal components for production machinery.",
       "Troubleshot integrated electro-mechanical systems across mechanical, electrical, and process-related failures.",
       "Conducted equipment testing, calibration, and validation to support engineering modifications and improve reliability."
     ],
-    tools: ["SolidWorks", "Sheet Metal", "Manufacturing", "Validation", "Electro-Mechanical Systems"],
+    highlightByFocus: { electrical: actuatorControl, robotics: actuatorControl },
+    tools: ["SolidWorks", "Sheet Metal", "Raspberry Pi", "Python", "Current sensing", "Validation"],
     chapter: "engineering"
   },
   {
@@ -59,8 +64,9 @@ const allExperience: Experience[] = [
     bullets: [
       "Designed and prototyped a torpedo release mechanism for an autonomous underwater vehicle.",
       "Performed COMSOL FEA to evaluate stress concentrations and deformation under operational loading.",
-      "Redesigned PCB layout to improve signal routing reliability and reduce electrical noise in underwater environments."
+      pcbRouting
     ],
+    highlightByFocus: { electrical: pcbRouting },
     tools: ["AUVs", "COMSOL", "FEA", "PCB Layout", "Mechanism Design"],
     image: "/images/experience/muddsub-2.png",
     imageAlt: "MuddSub autonomous underwater vehicle CAD model",

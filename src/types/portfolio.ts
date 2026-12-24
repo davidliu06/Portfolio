@@ -59,6 +59,7 @@ export type Experience = {
   location: string;
   type: "Internship" | "Research" | "Leadership" | "Club" | "Project";
   bullets: string[];
+  highlightByFocus?: Partial<Record<"electrical" | "mechanical" | "robotics" | "general", string>>;
   tools: string[];
   chapter: Chapter;
   alsoFeaturedIn?: Chapter[];

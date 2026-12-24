@@ -10,25 +10,25 @@ export const skills: SkillGroup[] = [
   {
     category: "CAD and Simulation",
     icon: "DraftingCompass",
-    skills: ["SolidWorks", "Engineering drawings", "FEA", "CFD", "COMSOL"],
+    skills: ["SolidWorks", "Onshape", "FeatureScript", "Engineering drawings", "FEA", "CFD", "COMSOL"],
     strength: 84
   },
   {
     category: "Robotics",
     icon: "Bot",
-    skills: ["AUVs", "RoboSub", "Autonomous systems", "Sensors", "Closed-loop control"],
+    skills: ["AUVs", "Sensor calibration", "Closed-loop control", "Actuators", "Raspberry Pi"],
     strength: 86
   },
   {
     category: "Programming",
     icon: "Code2",
-    skills: ["Python", "MATLAB", "C++", "Java", "LabVIEW", "Arduino IDE"],
+    skills: ["Python", "MATLAB", "Embedded C++", "FreeRTOS", "Java", "LabVIEW", "Arduino IDE"],
     strength: 78
   },
   {
     category: "Electronics",
     icon: "CircuitBoard",
-    skills: ["Circuit design", "Signal conditioning", "Teensy 4.0", "PCB layout", "Noise reduction"],
+    skills: ["KiCad", "PCB layout", "Circuit design", "Signal conditioning", "Teensy 4.0", "ESP32", "Noise reduction"],
     strength: 76
   },
   {
