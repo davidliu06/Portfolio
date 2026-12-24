@@ -3,7 +3,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { profile } from "@/data/profile";
 import { visibility } from "@/data/visibility";
 
-export function HeroSection({ title, summary, resume }: { title: string; summary: string; resume: string }) {
+export function HeroSection({ title, summary }: { title: string; summary: string }) {
   return <section id="top" className="portfolio-intro">
     <div className="section-shell">
       <div className="intro-content">
@@ -13,7 +13,7 @@ export function HeroSection({ title, summary, resume }: { title: string; summary
           <p className="intro-description">{title}</p>
           <p className="mt-1 text-sm text-muted-foreground">{summary}</p>
           <div className="intro-links">
-            {visibility.resume && <a href={resume} download><Download size={17} />Resume</a>}
+            {visibility.resume && <a href={profile.resumePath} download><Download size={17} />Resume</a>}
             <a href="#contact">Contact <ArrowUpRight size={17} /></a>
             <span className="text-xs text-muted-foreground">Open to internships</span>
           </div>

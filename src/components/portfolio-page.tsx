@@ -26,12 +26,12 @@ export function PortfolioPage({ focus }: { focus: PortfolioKey }) {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="relative z-10">
-        <HeroSection title={view.title} summary={view.summary} resume={view.resume} />
+        <HeroSection title={view.title} summary={view.summary} />
         <ProjectsSection projects={projects} electrical={focus === "electrical"} />
         <ExperienceSection items={teams} summary={view.experience} focus={focus} />
         <AboutSection />
         <SkillsSection groups={groups} />
-        {visibility.resume && <ResumeSection title={view.title} resume={view.resume} />}
+        {visibility.resume && <ResumeSection />}
         <ContactSection />
       </main>
       <footer className="relative z-10 border-t py-8">

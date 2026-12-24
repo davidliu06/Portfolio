@@ -5,7 +5,6 @@ export const portfolios = {
   general: {
     title: profile.focus,
     summary: "CAD, fabrication, PCB layout and embedded firmware",
-    resume: profile.resumePath,
     projects: [],
     teams: [],
     skills: [],
@@ -14,7 +13,6 @@ export const portfolios = {
   mechanical: {
     title: "Mechanical Engineering",
     summary: "Fixture design, fabrication, FEA and wind tunnel testing",
-    resume: "/resume/david-liu-mechanical.pdf",
     projects: ["formula-sae-chassis-jig", "autonomous-underwater-vehicle", "aerodynamic-nose-cones", "glidelounge-sofa-bed", "apollyon-i-rocketry"],
     teams: ["MRP Solutions", "Mudd Automotive Club: Hybrids", "Mudd Amateur Rocketry Club"],
     skills: ["Mechanical Engineering", "CAD and Simulation", "Aerospace and Defense"],
@@ -23,7 +21,6 @@ export const portfolios = {
   electrical: {
     title: "Electrical Engineering",
     summary: "PCB layout, analog circuits and embedded firmware",
-    resume: "/resume/david-liu-electrical.pdf",
     projects: ["pocket-rhythm", "m-pulse", "pcb-business-card", "autonomous-underwater-vehicle"],
     teams: ["MRP Solutions", "MuddSub / Harvey Mudd RoboSub Team"],
     skills: ["Electronics", "Programming", "Robotics"],
@@ -32,7 +29,6 @@ export const portfolios = {
   robotics: {
     title: "Robotics Engineering",
     summary: "Sensor integration, feedback control and mechatronics",
-    resume: "/resume/david-liu-robotics.pdf",
     projects: ["autonomous-underwater-vehicle", "formula-sae-chassis-jig", "pocket-rhythm", "glidelounge-sofa-bed"],
     teams: ["MuddSub / Harvey Mudd RoboSub Team", "MRP Solutions", "Mudd Automotive Club: Hybrids", "Project Think"],
     skills: ["Robotics", "Electronics", "Programming"],

@@ -17,9 +17,11 @@ const views = [
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base);
+      const pdf = '/resume/david-liu-engineering.pdf';
+      assert.equal(await page.locator('#top [download]').getAttribute('href'), pdf);
+      assert.equal(await page.locator('#resume iframe').getAttribute('src'), pdf + '#toolbar=1&navpanes=0');
       for (const [key, title, firstThree, skill, team] of views) {
         const route = '/' + key;
-        const pdf = '/resume/david-liu-' + key + '.pdf';
         await page.locator('header summary').click();
         await page.getByRole('link', { name: title, exact: true }).click();
         await page.waitForURL(base + route);
