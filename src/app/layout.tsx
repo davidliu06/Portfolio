@@ -5,22 +5,25 @@ import { Analytics } from "@vercel/analytics/react";
 import { BackToTop } from "@/components/back-to-top";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { profile } from "@/data/profile";
 import "./globals.css";
 
+const portfolioTitle = `${profile.name} | ${profile.focus}`;
+
 export const metadata: Metadata = {
-  title: "David Liu | ElectroMechanical Engineer, Robotics & Autonomous Systems",
+  title: portfolioTitle,
   description:
-    "Portfolio for David Liu, a Harvey Mudd engineering student building robotics, autonomous systems, aerospace, and manufacturing automation projects.",
+    "David Liu studies engineering at Harvey Mudd College. Explore his Formula SAE chassis jig, custom PCBs, embedded firmware and underwater robotics projects.",
   metadataBase: new URL("https://david-liu-portfolio.vercel.app"),
   openGraph: {
-    title: "David Liu | ElectroMechanical Engineer Portfolio",
-    description: "Robotics, aerospace, autonomous systems, CAD, simulation, manufacturing, and mechatronics.",
+    title: portfolioTitle,
+    description: profile.headline,
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
-    title: "David Liu | ElectroMechanical Engineer Portfolio",
-    description: "Robotics, aerospace, autonomous systems, CAD, simulation, manufacturing, and mechatronics."
+    title: portfolioTitle,
+    description: profile.headline
   },
   robots: {
     index: true,
@@ -41,6 +44,8 @@ const PERSON_JSON_LD = {
   },
   knowsAbout: [
     "Mechanical Engineering",
+    "PCB Design",
+    "Embedded Systems",
     "Robotics",
     "High-Power Rocketry",
     "Autonomous Underwater Vehicles",

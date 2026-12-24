@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "David Liu — ElectroMechanical Engineer, Robotics & Rocketry";
+import { profile } from "@/data/profile";
+
+export const alt = `${profile.name} | ${profile.focus}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -107,7 +109,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ width: 44, height: 3, background: "#5B7FFF", display: "flex" }} />
-          ElectroMechanical Engineer
+          Engineering Student
         </div>
 
         <div style={{ display: "flex", fontSize: 108, fontWeight: 700, color: "#FFFFFF", marginTop: 18, letterSpacing: -3 }}>
@@ -115,14 +117,14 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", fontSize: 34, color: "#A7B4D6", marginTop: 10 }}>
-          Robotics · Rocketry · Autonomous Systems
+          {profile.focus}
         </div>
         <div style={{ display: "flex", fontSize: 25, color: "#6F7FA6", marginTop: 10, letterSpacing: 1 }}>
           Harvey Mudd College
         </div>
 
         <div style={{ display: "flex", gap: 16, marginTop: 48 }}>
-          {["11,423 ft competition rocket", "Field-tested AUV", "AI assistant built-in"].map((chip) => (
+          {["Formula SAE chassis jig", "Field-tested AUV", "Custom PCBs"].map((chip) => (
             <div
               key={chip}
               style={{

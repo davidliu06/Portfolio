@@ -8,25 +8,28 @@ export const projects: Project[] = [
     category: "Engineering Focused",
     dates: "",
     summary: "Independently designed and built a chassis assembly jig for Mudd Formula SAE using Onshape and FeatureScript.",
-    description: "I designed and built a chassis jig from scratch for the Mudd Formula SAE team, taking ownership of the jig's CAD design and fabrication. I used Onshape and FeatureScript to support the design process. The fixture positions and supports the team's chassis tubes during assembly; these CAD views show the jig on its own and with the chassis in place.",
+    description: "The Mudd Formula SAE team needed a way to hold the frame tubes in position for welding. I designed and built a jig from the team's chassis model. Numbered plates slot together, and cutouts in each plate cradle the tubes at the angles and heights specified in CAD.",
     challenge: "Translate the team's three-dimensional chassis geometry into an assembly fixture with tube-locating cutouts, interlocking supports, and clear part identification.",
-    role: "Independent jig design and fabrication, Onshape CAD, and FeatureScript-assisted design. My contribution is the jig, not sole authorship of the team's vehicle chassis.",
+    role: "I independently designed the jig in Onshape, used FeatureScript to help model the supports, and fabricated the fixture.",
     technologies: ["Onshape", "FeatureScript", "Fixture Design", "Parametric CAD", "Fabrication", "Formula SAE"],
     achievements: [
-      "Owned the chassis-jig project independently, from design through fabrication.",
-      "Used Onshape and FeatureScript to develop the fixture around the team's chassis geometry.",
-      "Modeled numbered support plates, interlocking slots, and tube-locating cutouts, as shown in the CAD assembly.",
-      "Created both fixture-only and chassis-in-place CAD views to communicate the assembly layout."
+      "Mapped the chassis tube positions to cutouts across 11 numbered stations.",
+      "Designed interlocking slots to align the supports on the base.",
+      "Built the full-size jig the team used to position the frame tubes during assembly."
     ],
     links: [],
     featured: true,
     accent: "blue",
     chapter: "engineering",
-    image: "/images/fsae-chassis-in-jig.png",
-    imageAlt: "Onshape CAD view of the Mudd Formula SAE chassis positioned in David Liu's numbered assembly jig",
+    image: "/images/fsae-chassis-assembly.webp",
+    imageAlt: "Mudd Formula SAE chassis tubes resting in the numbered wooden supports of the assembly jig in the shop",
     imageFit: "contain",
-    gallery: ["/images/fsae-chassis-jig.png"],
-    galleryCaptions: ["Jig-only CAD view: numbered support plates, interlocking slots, and tube-locating cutouts."]
+    imageAspectRatio: "4 / 3",
+    gallery: ["/images/fsae-chassis-in-jig.png", "/images/fsae-chassis-jig.png"],
+    galleryCaptions: [
+      "Onshape model of the chassis tubes seated in the jig.",
+      "Jig alone, showing the numbered plates, interlocking slots and tube cutouts."
+    ]
   },
   {
     slug: "autonomous-underwater-vehicle",

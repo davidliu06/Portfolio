@@ -17,8 +17,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'C:/Program Files/
       assert.equal(response.status(), 200);
       await page.getByRole('heading', { name: 'Formula SAE Chassis Jig', exact: true }).waitFor();
       const pictures = page.locator('img');
-      assert.equal(await pictures.count(), 2);
-      for (let i = 0; i < 2; i++) {
+      assert.equal(await pictures.count(), 3);
+      const photo = '/images/fsae-chassis-assembly.webp';
+      assert(decodeURIComponent(await pictures.first().getAttribute('src')).includes(photo));
+      for (let i = 0; i < 3; i++) {
         await pictures.nth(i).scrollIntoViewIfNeeded();
         await pictures.nth(i).evaluate(img => img.decode());
         assert(await pictures.nth(i).evaluate(img => img.naturalWidth > 0 && getComputedStyle(img).objectFit === 'contain'));
@@ -29,18 +31,22 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'C:/Program Files/
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.screenshot({ path: `.artifacts/fsae-hero-${width}.png` });
       const fullImage = page.getByRole('link', { name: /Open full-size image/ });
-      assert.equal(await fullImage.getAttribute('href'), '/images/fsae-chassis-jig.png');
+      assert.deepEqual(await fullImage.evaluateAll(links => links.map(link => link.getAttribute('href'))),
+        ['/images/fsae-chassis-in-jig.png', '/images/fsae-chassis-jig.png']);
       await page.getByRole('button', { name: 'Back to projects', exact: true }).first().click();
       await page.waitForURL(`${base}/#projects`);
       await page.getByRole('heading', { name: 'Selected work', exact: true }).waitFor();
       assert.equal(await page.locator('#projects .project-overview').count(), 8);
-      assert.equal(await page.locator('#projects a[href="/projects/formula-sae-chassis-jig"]').count(), 1);
+      const tile = page.locator('#projects a[href="/projects/formula-sae-chassis-jig"]');
+      assert.equal(await tile.count(), 1);
+      assert(decodeURIComponent(await tile.locator('img').getAttribute('src')).includes(photo));
+      assert.equal(await page.locator('.intro-description').innerText(), 'Mechanical & Electrical Design');
       await page.goto(`${base}/projects/aerodynamic-nose-cones`);
       await page.getByRole('heading', { level: 1 }).waitFor();
       assert.equal(await page.locator('img').count(), 4);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(`${width}: project, both images, full-size link, return navigation, and existing-project regression passed`);
+      console.log(`${width}: shop photo, both CAD views, full-size links, homepage and navigation passed`);
     }
   } finally {
     await browser.close();

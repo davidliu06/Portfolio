@@ -10,7 +10,8 @@ export function HeroSection() {
         <div>
           <p className="intro-kicker">Harvey Mudd College / B.S. Engineering / 2028</p>
           <h1>David Liu<span className="text-primary">.</span></h1>
-          <p className="intro-description">Electromechanical engineering, from CAD and circuits to working hardware.</p>
+          <p className="intro-description">{profile.focus}</p>
+          <p className="mt-1 text-sm text-muted-foreground">CAD, fabrication, PCB layout and embedded firmware</p>
           <div className="intro-links">
             {visibility.resume && <a href={profile.resumePath} download><Download size={17} />Resume</a>}
             <a href="#contact">Contact <ArrowUpRight size={17} /></a>

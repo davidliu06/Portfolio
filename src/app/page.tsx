@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SkillsSection } from "@/components/skills-section";
 import { ExperienceSection } from "@/components/timeline/experience-section";
 import { visibility } from "@/data/visibility";
+import { profile } from "@/data/profile";
 
 export default function Home() {
   return (
@@ -24,7 +25,7 @@ export default function Home() {
       </main>
       <footer className="relative z-10 border-t py-8">
         <div className="section-shell flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
-          <p>David Liu - ElectroMechanical Engineer, Robotics, Aerospace, Autonomous Systems.</p>
+          <p>{profile.name} / {profile.focus}</p>
           <a href="mailto:davidliu@g.hmc.edu">davidliu@g.hmc.edu</a>
         </div>
       </footer>

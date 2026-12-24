@@ -97,7 +97,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
           </div>
 
           {project.image && (
-            <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[1.75rem] border" style={{ borderColor: `${vivid}33` }}>
+            <div className="relative mt-8 overflow-hidden rounded-[1.75rem] border" style={{ aspectRatio: project.imageAspectRatio ?? "16 / 9", borderColor: `${vivid}33` }}>
               <motion.div
                 animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
                 className="absolute inset-0"
@@ -177,11 +177,11 @@ export function ProjectDetailContent({ project }: { project: Project }) {
             <RevealSection preset="fade-up">
               <h2 className="text-center text-2xl font-bold">More from this project</h2>
             </RevealSection>
-            <RevealGroup className={`mt-8 grid gap-3 ${project.gallery.length === 1 ? "grid-cols-1" : "grid-cols-2 sm:grid-cols-3"}`} stagger={0.12}>
+            <RevealGroup className={`mt-8 grid gap-3 ${project.gallery.length === 1 ? "grid-cols-1" : project.gallery.length === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 sm:grid-cols-3"}`} stagger={0.12}>
               {project.gallery.map((src, index) => (
                 <RevealItem key={src} preset="mask-wipe">
                   <a href={src} target="_blank" rel="noreferrer" aria-label={`Open full-size image: ${project.galleryCaptions?.[index] ?? project.name}`} className={`relative block overflow-hidden rounded-xl bg-muted ${project.imageFit === "contain" ? "aspect-[16/10]" : "aspect-square"}`}>
-                    <Image src={src} alt={project.galleryCaptions?.[index] ?? `${project.name} supporting figure`} fill sizes={project.gallery?.length === 1 ? "(min-width: 1024px) 960px, 100vw" : "(min-width: 640px) 320px, 50vw"} className={project.imageFit === "contain" ? "object-contain bg-white" : "object-cover"} />
+                    <Image src={src} alt={project.galleryCaptions?.[index] ?? `${project.name} supporting figure`} fill sizes={project.gallery?.length === 1 ? "(min-width: 1024px) 960px, 100vw" : project.gallery?.length === 2 ? "(min-width: 640px) 480px, 100vw" : "(min-width: 640px) 320px, 50vw"} className={project.imageFit === "contain" ? "object-contain bg-white" : "object-cover"} />
                   </a>
                   {project.galleryCaptions?.[index] && <p className="mt-3 text-sm text-muted-foreground">{project.galleryCaptions[index]}</p>}
                 </RevealItem>

@@ -1,6 +1,7 @@
 export const profile = {
   name: "David Liu",
-  headline: "ElectroMechanical Engineer & Systems Builder — Robotics, Aerospace, and AI-Enabled Hardware",
+  headline: "Engineering Student at Harvey Mudd College",
+  focus: "Mechanical & Electrical Design",
   shortHero: "I engineer systems that move on their own.",
   subheadline:
     "From underwater robots to competition rockets, I take engineering systems from first sketch to flight-tested hardware — mechanical design, simulation, fabrication, electronics, and the AI tooling that ties it together.",
@@ -26,7 +27,8 @@ export const profile = {
     "High-growth Hardware Startups"
   ],
   roles: [
-    "ElectroMechanical Engineer",
+    "Mechanical Design Engineer",
+    "Electrical Engineer",
     "Robotics Engineer",
     "Systems Engineer",
     "Mechatronics Engineer",

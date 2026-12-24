@@ -33,6 +33,7 @@ export type Project = {
   image?: string;
   imageAlt?: string;
   imageFit?: "contain" | "cover";
+  imageAspectRatio?: "4 / 3" | "16 / 9";
   gallery?: string[];
   galleryCaptions?: string[];
   document?: string;

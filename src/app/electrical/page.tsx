@@ -37,6 +37,6 @@ export default function ElectricalPage() {
       <ElectricalSection standalone excludeCard={visibility.cardAnimation} />
       <div className="section-shell flex flex-wrap gap-6 pb-12 text-primary"><Link href="/">Explore my portfolio</Link>{visibility.resume && <a href={profile.resumePath} download>Download resume</a>}</div>
     </main>
-    <footer className="relative z-10 border-t border-border py-8"><div className="section-shell text-sm text-muted-foreground">David Liu / ElectroMechanical Engineer</div></footer>
+    <footer className="relative z-10 border-t border-border py-8"><div className="section-shell text-sm text-muted-foreground">{profile.name} / {profile.focus}</div></footer>
   </>;
 }
